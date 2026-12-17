@@ -1,0 +1,13 @@
+begin;
+revoke all on public.profiles, public.categories, public.occasions, public.clothing_items, public.clothing_occasions, public.outfits, public.outfit_items, public.outfit_history, public.favorites from anon, authenticated;
+grant select on public.categories, public.occasions to authenticated;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.clothing_items, public.clothing_occasions, public.outfits, public.outfit_items, public.outfit_history, public.favorites to authenticated;
+create policy profiles_read on public.profiles for select to authenticated using (id=(select auth.uid()));
+create policy profiles_update on public.profiles for update to authenticated using (id=(select auth.uid())) with check (id=(select auth.uid()));
+create policy categories_read on public.categories for select to authenticated using (true);
+create policy occasions_read on public.occasions for select to authenticated using (true);
+do $$ declare t text; begin foreach t in array array['clothing_items','outfits','outfit_items','outfit_history','favorites'] loop execute format('create policy owner_access on public.%I for all to authenticated using (user_id=(select auth.uid())) with check (user_id=(select auth.uid()))',t); end loop; end $$;
+create policy clothing_occasions_owner on public.clothing_occasions for all to authenticated using (exists(select 1 from public.clothing_items c where c.id=clothing_id and c.user_id=(select auth.uid()))) with check (exists(select 1 from public.clothing_items c where c.id=clothing_id and c.user_id=(select auth.uid())));
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+commit;
