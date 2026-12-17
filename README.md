@@ -1,4 +1,4 @@
-# 👕 StyloAI — Closet Inteligente
+# 👕 Vestaveli — Closet Inteligente
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -10,7 +10,7 @@
 
 ## 📖 Sobre o projeto
 
-O **StyloAI** é uma aplicação web responsiva de gerenciamento de closet virtual e recomendação personalizada de looks. O objetivo é facilitar a escolha de roupas no dia a dia, considerando as peças disponíveis no guarda-roupa, as condições climáticas, a ocasião e as preferências do usuário.
+O **Vestaveli** é uma aplicação web responsiva de gerenciamento de closet virtual e recomendação personalizada de looks. O objetivo é facilitar a escolha de roupas no dia a dia, considerando as peças disponíveis no guarda-roupa, as condições climáticas, a ocasião e as preferências do usuário.
 
 O motor de recomendação inicialmente utilizará regras de compatibilidade e pontuação, sem depender de inteligência artificial generativa.
 
@@ -75,7 +75,7 @@ cp .env.example .env.local
 Preencha as variáveis com as credenciais do seu projeto:
 
 ```env
-NEXT_PUBLIC_APP_NAME=StyloAI
+NEXT_PUBLIC_APP_NAME=Vestaveli
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
@@ -102,7 +102,7 @@ npm run build
 ## 📂 Arquitetura planejada
 
 ```text
-styloai/
+vestaveli/
 ├── public/
 ├── src/
 │   ├── app/             # Rotas, layouts e endpoints
@@ -166,4 +166,4 @@ Projeto em desenvolvimento. A configuração inicial está concluída; as funcio
 
 ---
 
-**StyloAI** — Tecnologia e estilo para simplificar suas escolhas diárias.
+**Vestaveli** — Tecnologia e estilo para simplificar suas escolhas diárias.
