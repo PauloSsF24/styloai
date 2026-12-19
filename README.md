@@ -173,3 +173,7 @@ Projeto em desenvolvimento. A configuração inicial está concluída; as funcio
 ![VesteView](public/brand/logo-light.svg)
 
 Seu estilo, de forma inteligente. O componente `Logo` em `src/components/brand/logo.tsx` aceita as variantes `full` e `symbol`. A versão completa acompanha o tema da interface.
+
+## Aparência
+
+O VesteView acompanha o tema do sistema por padrão. O seletor permite escolher Claro, Escuro ou Sistema e salva a preferência no navegador em `vesteview-theme`. As cores ficam em `src/app/vesteview.css`. A rota `/design-system` demonstra o seletor, a marca e os controles sem gravar dados no Supabase.

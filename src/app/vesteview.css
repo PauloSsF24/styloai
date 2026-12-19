@@ -1,0 +1,63 @@
+/* Importe depois de globals.css no layout raiz. */
+:root {
+  color-scheme: light;
+  --radius: 0.875rem;
+  --background: #fafafa;
+  --foreground: #15101f;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --secondary: #ede9fe;
+  --secondary-foreground: #4c1d95;
+  --muted: #f1eff6;
+  --muted-foreground: #625a70;
+  --accent: #ede9fe;
+  --accent-foreground: #4c1d95;
+  --destructive: #b91c1c;
+  --destructive-foreground: #ffffff;
+  --border: #e1dce9;
+  --input: #93899f;
+  --ring: #7c3aed;
+  --chart-1: #7c3aed;
+  --chart-2: #0e7490;
+  --chart-3: #be185d;
+  --chart-4: #047857;
+  --chart-5: #b45309;
+}
+.dark {
+  color-scheme: dark;
+  --background: #15101f;
+  --foreground: #fafafa;
+  --card: #211a30;
+  --primary: #a78bfa;
+  --primary-foreground: #15101f;
+  --secondary: #35294c;
+  --secondary-foreground: #ede9fe;
+  --muted: #2c243c;
+  --muted-foreground: #c7bdd8;
+  --accent: #412f62;
+  --accent-foreground: #f5f3ff;
+  --destructive: #fb7185;
+  --destructive-foreground: #15101f;
+  --border: #41364f;
+  --input: #8e829f;
+  --ring: #c4b5fd;
+  --chart-1: #c4b5fd;
+  --chart-2: #67e8f9;
+  --chart-3: #f9a8d4;
+  --chart-4: #6ee7b7;
+  --chart-5: #fcd34d;
+}
+:root, .dark {
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
