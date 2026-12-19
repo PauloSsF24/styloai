@@ -225,3 +225,19 @@ No Supabase, mantenha o template padrão Reset password. Em Authentication → U
 Use /forgot-password para solicitar um novo link. Abra somente a mensagem mais recente no mesmo dispositivo, navegador e perfil. O servidor troca o código PKCE por uma sessão e redireciona para /reset-password. A página exige sessão válida e também permite alterar a senha da própria conta já autenticada. Um retorno inválido mostra a opção de solicitar novo link. Não compartilhe URLs recebidas nem logs com códigos.
 
 Teste em uma janela anônima mantida aberta desde a solicitação. Salve a nova senha, saia do painel e confira que somente a senha nova funciona. Verifique ainda um link já usado. Em caso de erro, confira os logs de Auth e o limite de envio.
+
+## Etapa 06 — Navegação privada
+
+O grupo `src/app/(private)` compartilha o menu lateral, o perfil e os controles de tema. Cada página verifica a sessão no servidor com `account()`. O proxy renova os cookies. As consultas futuras devem manter as políticas RLS.
+
+No desktop, a preferência de menu recolhido fica no navegador. Em telas menores, abra o menu pelo botão superior e feche com Escape, toque externo ou seleção de uma rota.
+
+A página inicial oferece atalhos. Clima, closet, cadastro, sugestões, favoritos, histórico e configurações têm telas provisórias.
+
+### Teste manual
+
+- Abra /dashboard sem sessão e confira o retorno a /login.
+- Entre, confira o nome e as iniciais, recolha o menu e recarregue.
+- Navegue pelas oito páginas. Confira o destaque exclusivo em /closet/new.
+- Alterne os temas, teste o teclado e experimente uma largura de 320 px.
+- Saia da conta e abra /closet diretamente. O acesso deve exigir login.
