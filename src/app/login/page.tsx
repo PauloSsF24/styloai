@@ -1,11 +1,8 @@
-import { Logo } from "@/components/brand/logo"
+import { AuthShell } from "@/components/auth/auth-shell"
+import { AuthForm } from "@/components/auth/auth-form"
 
-export default function PreviewPage() {
-  return (
-    <main className="grid min-h-dvh place-content-center justify-items-center gap-6 bg-background px-6 text-center">
-      <Logo />
-      <h1 className="text-xl font-semibold">Entrar</h1>
-      <p className="text-muted-foreground">Tela em desenvolvimento</p>
-    </main>
-  )
+export const metadata = { title: "Entrar", robots: { index: false, follow: false } }
+
+export default function Page() {
+  return <AuthShell><AuthForm mode="login" /></AuthShell>
 }

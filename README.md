@@ -191,3 +191,31 @@ O VesteView acompanha o tema do sistema por padrão. O seletor permite escolher 
 ## Splash do VesteView
 
 A rota / exibe a marca por cerca de 1,5 s e consulta a sessão do Supabase. Uma sessão confirmada leva a /dashboard. Sem confirmação a tempo, a aplicação abre /login. A animação respeita o tema e a preferência por movimento reduzido. A proteção de dados e rotas deve ser validada no servidor.
+
+## Autenticação do VesteView
+
+Acesse /login, /register e /forgot-password. O cadastro envia full_name para a trigger de profiles. O proxy atualiza a sessão e /dashboard verifica o usuário no servidor. O painel provisório mostra o e-mail da sessão e permite sair neste dispositivo. A página /auth/confirm recebe o código pelo fragmento do link e só o valida após uma ação do usuário.
+
+### Configuração no Supabase
+
+1. Em Authentication, habilite o provedor Email, novos cadastros e a confirmação de e-mail. Use no mínimo 8 caracteres para senhas. O frontend usa esse mínimo no cadastro e na redefinição.
+2. Em URL Configuration, use http://localhost:3000 como Site URL durante o desenvolvimento local. Registre o valor anterior caso já exista. Para produção, use a origem HTTPS real. Esta configuração afeta todos os e-mails desse projeto. Em projeto compartilhado, prefira um ambiente separado.
+3. Em Email Templates, salve uma cópia dos modelos atuais. Em Confirm signup, substitua o link de confirmação pelo trecho abaixo.
+
+    <a href="{{ .SiteURL }}/auth/confirm#type=email&amp;token_hash={{ .TokenHash }}">Confirmar meu e-mail</a>
+
+4. Em Reset password, use o link abaixo.
+
+    <a href="{{ .SiteURL }}/auth/confirm#type=recovery&amp;token_hash={{ .TokenHash }}">Redefinir minha senha</a>
+
+Use Site URL sem barra no fim. Desative o rastreamento de links do provedor se ele modificar os endereços. Os links antigos não validam este novo fluxo. Não compartilhe links de confirmação, cookies ou senhas. Para testar com endereços externos, confira as restrições de envio do Supabase e configure SMTP próprio quando necessário.
+
+### Validação local
+
+- Rode npx eslint . e npm run build. Depois inicie npm run dev.
+- Em janela anônima, abra /dashboard diretamente. O navegador deve ir para /login sem mostrar dados privados.
+- Confira o cadastro com senhas diferentes. Corrija, crie uma conta de teste, abra o e-mail e clique em Confirmar e entrar. Confira no Table Editor se o perfil tem o mesmo UUID da conta e o nome enviado.
+- Recarregue /dashboard, saia e abra a rota novamente. Teste também uma senha incorreta e o login correto.
+- Peça uma redefinição em /forgot-password. Abra o link recebido, escolha uma senha nova, saia e confirme que apenas a nova senha funciona. Tente reutilizar o mesmo link e confira a rejeição.
+- Teste nos dois temas, no celular e com teclado. A rota /design-system continua pública.
+- A sessão é verificada por página. Ao adicionar outras rotas privadas, inclua a autorização no servidor e amplie o matcher do proxy. O teste de isolamento de peças por RLS será feito com duas contas no CRUD.
