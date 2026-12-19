@@ -174,6 +174,16 @@ Projeto em desenvolvimento. A configuração inicial está concluída; as funcio
 
 Seu estilo, de forma inteligente. O componente `Logo` em `src/components/brand/logo.tsx` aceita as variantes `full` e `symbol`. A versão completa acompanha o tema da interface.
 
+### Tipografia
+
+O VesteView utiliza a família tipográfica Geist,
+integrada através do next/font/google.
+
+- Geist Sans: interface, títulos, botões e formulários.
+- Geist Mono: informações técnicas e conteúdos monoespaçados.
+- Idioma padrão: Português brasileiro (pt-BR).
+- Suporte aos temas claro, escuro e sistema.
+
 ## Aparência
 
 O VesteView acompanha o tema do sistema por padrão. O seletor permite escolher Claro, Escuro ou Sistema e salva a preferência no navegador em `vesteview-theme`. As cores ficam em `src/app/vesteview.css`. A rota `/design-system` demonstra o seletor, a marca e os controles sem gravar dados no Supabase.
