@@ -200,13 +200,11 @@ Acesse /login, /register e /forgot-password. O cadastro envia full_name para a t
 
 1. Em Authentication, habilite o provedor Email, novos cadastros e a confirmação de e-mail. Use no mínimo 8 caracteres para senhas. O frontend usa esse mínimo no cadastro e na redefinição.
 2. Em URL Configuration, use http://localhost:3000 como Site URL durante o desenvolvimento local. Registre o valor anterior caso já exista. Para produção, use a origem HTTPS real. Esta configuração afeta todos os e-mails desse projeto. Em projeto compartilhado, prefira um ambiente separado.
-3. Em Email Templates, salve uma cópia dos modelos atuais. Em Confirm signup, substitua o link de confirmação pelo trecho abaixo.
+3. Somente se usar templates personalizados, em Email Templates, salve uma cópia dos modelos atuais. Em Confirm signup, substitua o link de confirmação pelo trecho abaixo.
 
     <a href="{{ .SiteURL }}/auth/confirm#type=email&amp;token_hash={{ .TokenHash }}">Confirmar meu e-mail</a>
 
-4. Em Reset password, use o link abaixo.
-
-    <a href="{{ .SiteURL }}/auth/confirm#type=recovery&amp;token_hash={{ .TokenHash }}">Redefinir minha senha</a>
+4. Mantenha o modelo padrão de recuperação. Veja a seção de recuperação abaixo.
 
 Use Site URL sem barra no fim. Desative o rastreamento de links do provedor se ele modificar os endereços. Os links antigos não validam este novo fluxo. Não compartilhe links de confirmação, cookies ou senhas. Para testar com endereços externos, confira as restrições de envio do Supabase e configure SMTP próprio quando necessário.
 
@@ -219,3 +217,11 @@ Use Site URL sem barra no fim. Desative o rastreamento de links do provedor se e
 - Peça uma redefinição em /forgot-password. Abra o link recebido, escolha uma senha nova, saia e confirme que apenas a nova senha funciona. Tente reutilizar o mesmo link e confira a rejeição.
 - Teste nos dois temas, no celular e com teclado. A rota /design-system continua pública.
 - A sessão é verificada por página. Ao adicionar outras rotas privadas, inclua a autorização no servidor e amplie o matcher do proxy. O teste de isolamento de peças por RLS será feito com duas contas no CRUD.
+
+## Recuperação com e-mail padrão
+
+No Supabase, mantenha o template padrão Reset password. Em Authentication → URL Configuration → Redirect URLs, inclua http://localhost:3000/auth/recovery. Em produção, acrescente o equivalente com o domínio HTTPS real. A origem deve corresponder à usada no navegador.
+
+Use /forgot-password para solicitar um novo link. Abra somente a mensagem mais recente no mesmo dispositivo, navegador e perfil. O servidor troca o código PKCE por uma sessão e redireciona para /reset-password. A página exige sessão válida e também permite alterar a senha da própria conta já autenticada. Um retorno inválido mostra a opção de solicitar novo link. Não compartilhe URLs recebidas nem logs com códigos.
+
+Teste em uma janela anônima mantida aberta desde a solicitação. Salve a nova senha, saia do painel e confira que somente a senha nova funciona. Verifique ainda um link já usado. Em caso de erro, confira os logs de Auth e o limite de envio.

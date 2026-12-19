@@ -32,7 +32,7 @@ function schema(mode: Mode) {
   })
 }
 
-export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
+export function AuthForm({ mode, token, sessionUserId }: { mode: Mode; token?: string; sessionUserId?: string }) {
   const [title, subtitle, action] = labels[mode]
   const [visible, setVisible] = useState(false)
   const [notice, setNotice] = useState("")
@@ -55,15 +55,17 @@ export function AuthForm({ mode, token }: { mode: Mode; token?: string }) {
         const { data, error } = await auth.signUp({
           email, password, options: { data: { full_name: name } },
         })
-        if (error) return setFailure("Não foi possível criar a conta. Confira a senha ou tente novamente mais tarde.")
+        if (error) {console.error("Erro no cadastro do Supabase:", { message: error.message, status: error.status, code: error.code,}); return setFailure("Não foi possível criar a conta. Tente novamente.");}
         if (!data.session) return setNotice("Se o cadastro estiver disponível, você receberá um link de confirmação. Confira também o spam.")
       } else if (mode === "forgot") {
-        const { error } = await auth.resetPasswordForEmail(email)
+        const { error } = await auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + "/auth/recovery",
+        })
         if (error && error.status === 429) return setFailure("Aguarde um pouco antes de pedir outro link.")
         if (error && (!error.status || error.status >= 500)) throw error
         return setNotice("Se houver uma conta com esse e-mail, você receberá um link para redefinir a senha.")
       } else {
-        let id = verifiedId
+        let id = sessionUserId || verifiedId
         if (!id) {
           if (!token) return setFailure("Link incompleto.")
           const { data, error } = await auth.verifyOtp({ token_hash: token, type: mode })
