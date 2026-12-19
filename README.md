@@ -187,3 +187,7 @@ integrada através do next/font/google.
 ## Aparência
 
 O VesteView acompanha o tema do sistema por padrão. O seletor permite escolher Claro, Escuro ou Sistema e salva a preferência no navegador em `vesteview-theme`. As cores ficam em `src/app/vesteview.css`. A rota `/design-system` demonstra o seletor, a marca e os controles sem gravar dados no Supabase.
+
+## Splash do VesteView
+
+A rota / exibe a marca por cerca de 1,5 s e consulta a sessão do Supabase. Uma sessão confirmada leva a /dashboard. Sem confirmação a tempo, a aplicação abre /login. A animação respeita o tema e a preferência por movimento reduzido. A proteção de dados e rotas deve ser validada no servidor.

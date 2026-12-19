@@ -1,0 +1,26 @@
+.screen {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  background: var(--background, #fafafa);
+  color: var(--foreground, #15101f);
+}
+.mark {
+  width: min(68vw, 22rem);
+  height: auto;
+  display: block;
+  animation: exit 300ms 1200ms ease-in both;
+}
+.trace {
+  stroke-dasharray: 1;
+  animation: draw 610ms cubic-bezier(.4,0,.16,1) both;
+}
+.nodes { animation: appear 220ms 380ms ease-out both; }
+.name { animation: appear 340ms 530ms ease-out both; }
+@keyframes draw { from {stroke-dashoffset: 1; opacity: 0} 5% {opacity: 1} to {stroke-dashoffset: 0; opacity: 1} }
+@keyframes appear { from {opacity: 0; transform: translateX(-6px)} to {opacity: 1; transform: translateX(0)} }
+@keyframes exit { from {opacity: 1} to {opacity: 0} }
+@media (prefers-reduced-motion: reduce) {
+  .mark, .trace, .nodes, .name { animation: none; }
+}
